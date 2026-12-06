@@ -346,6 +346,27 @@ PARALLEL_SEARCH_MODE=fast
 
 ---
 
+## Tapline API Key
+
+**获取地址**: https://tapline.sh/dashboard
+
+**步骤**:
+1. 登录 Tapline 控制台
+2. 创建 API Key
+3. 复制 Key
+
+**配置方式**:
+```bash
+# 添加到 .env 文件
+TAPLINE_API_KEY=your_tapline_api_key_here
+```
+
+**注意事项**:
+- 接口为 `GET https://api.tapline.sh/v1/...`，请求头 `X-API-Key`
+- 每次调用消耗 credits，各接口单价见[接口文档](https://api.tapline.sh/openapi.json)；余额查询 `/v1/account/credits` 不消耗 credits
+
+---
+
 ## Ollama API Key
 
 **获取地址**: https://ollama.com/settings/keys
