@@ -55,6 +55,7 @@ python scripts/channels/keenable/keenable_search.py "AI agent framework" --json
 # 统一入口
 python union_search_cli.py platform keenable "AI agent framework" --limit 5
 python union_search_cli.py platform keenable "langchain" --param site=pypi.org --param published_after=7d
+python union_search_cli.py platform keenable "langchain" --param objective="Find the current stable langchain release and its release date on PyPI or the official repository."
 ```
 
 ## 参数说明
@@ -66,6 +67,7 @@ python union_search_cli.py platform keenable "langchain" --param site=pypi.org -
 | `--site` | 只保留该域名的结果 | - |
 | `--published-after` | 发布时间下限，`YYYY-MM-DD` 或 `1d`、`7d`、`1mo`、`1y` | - |
 | `--published-before` | 发布时间上限，`YYYY-MM-DD` | - |
+| `--objective` | Strongly encouraged: always fill this in. Write 2-3 natural sentences, with no field labels and no line breaks, that cover: the facts, figures, dates or names a useful page would state (only ones you actually know; never guess); task context the query does not state (who, where, when, eligibility, date window); which kinds of sources count or must be excluded; what is already established from earlier steps; and what is still unknown. Do not paste the conversation. At most 1,000 characters. 仅在非空时随请求发送（去除首尾空白，最多 1000 字符），不会由 query 自动生成 | - |
 | `--api-key` | API Key（优先于环境变量，可选） | - |
 | `--endpoint` | 接口地址；无 Key 时自动追加 `/public` | https://api.keenable.ai/v1/search |
 | `--timeout` | 请求超时秒数 | 30 |

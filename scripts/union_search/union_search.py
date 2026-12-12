@@ -1198,7 +1198,7 @@ def _search_keenable(keyword: str, limit: Optional[int], **kwargs) -> List[Dict]
     cmd = [sys.executable, str(script_path), keyword, "--json"]
     if limit is not None:
         cmd.extend(["-m", str(limit)])
-    for name in ("site", "published_after", "published_before", "endpoint"):
+    for name in ("site", "published_after", "published_before", "objective", "endpoint"):
         if kwargs.get(name) is not None:
             cmd.extend(["--" + name.replace("_", "-"), str(kwargs[name])])
     timeout = int(kwargs.get("timeout", 30))
