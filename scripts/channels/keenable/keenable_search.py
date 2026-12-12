@@ -13,6 +13,8 @@ DEFAULT_ENDPOINT = "https://api.keenable.ai/v1/search"
 APP_TITLE = "union-search-skill"
 # 接口单次 max_results 上限
 MAX_RESULTS_LIMIT = 50
+# objective 最长字符数，超出部分截断
+MAX_OBJECTIVE_CHARS = 1000
 
 
 class KeenableSearchClient:
@@ -44,6 +46,7 @@ class KeenableSearchClient:
         site: Optional[str] = None,
         published_after: Optional[str] = None,
         published_before: Optional[str] = None,
+        objective: Optional[str] = None,
         timeout: int = 30,
     ) -> List[Dict[str, Any]]:
         if not query.strip():
@@ -59,6 +62,10 @@ class KeenableSearchClient:
             body["published_after"] = published_after
         if published_before:
             body["published_before"] = published_before
+        # objective 由调用方（模型）提供，仅在非空时发送，不从 query 自动生成
+        objective = (objective or "").strip()[:MAX_OBJECTIVE_CHARS].strip()
+        if objective:
+            body["objective"] = objective
 
         response = self.session.post(self.endpoint, json=body, timeout=timeout)
         if response.status_code != 200:
@@ -125,6 +132,7 @@ if __name__ == "__main__":
     parser.add_argument("--site", help="只保留该域名的结果，如 github.com")
     parser.add_argument("--published-after", help="发布时间下限：YYYY-MM-DD 或相对时间 1d、7d、1mo、1y")
     parser.add_argument("--published-before", help="发布时间上限：YYYY-MM-DD")
+    parser.add_argument("--objective", help="Strongly encouraged: always fill this in. Write 2-3 natural sentences, with no field labels and no line breaks, that cover: the facts, figures, dates or names a useful page would state (only ones you actually know; never guess); task context the query does not state (who, where, when, eligibility, date window); which kinds of sources count or must be excluded; what is already established from earlier steps; and what is still unknown. Do not paste the conversation. At most 1,000 characters.")
     parser.add_argument("--api-key", help="Keenable API Key（可选，优先于环境变量）")
     parser.add_argument("--endpoint", help="接口地址，默认 https://api.keenable.ai/v1/search")
     parser.add_argument("--timeout", type=int, default=30, help="请求超时秒数")
@@ -139,6 +147,7 @@ if __name__ == "__main__":
         site=args.site,
         published_after=args.published_after,
         published_before=args.published_before,
+        objective=args.objective,
         timeout=args.timeout,
     )
 
