@@ -28,7 +28,7 @@
 
 - 无 Key：`POST https://api.keenable.ai/v1/search/public`，请求头 `X-Keenable-Title: union-search-skill`
 - 有 Key：`POST https://api.keenable.ai/v1/search`，请求头 `X-API-Key`
-- 请求体：`query`、`max_results`，可选 `site`、`published_after`、`published_before`
+- 请求体：`query`、`max_results`，可选 `site`、`published_after`、`published_before`、`objective`（非空时才发送）
 
 非 200 响应或缺少 `results` 数组时脚本抛错退出，不做重试或切换来源。429 错误保留 `Retry-After` 等待提示；缺少该头时提示冷却 300 秒。
 
