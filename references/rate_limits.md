@@ -312,6 +312,16 @@ python scripts/channels/github_search/github_search.py rate-limit
 
 ---
 
+## Tapline Search
+
+### 限制
+- 每次调用消耗 credits，各接口单价见[接口文档](https://api.tapline.sh/openapi.json)
+- 余额查询 `/v1/account/credits` 不消耗 credits
+- 限速以你的 Tapline 账号为准，见 [Tapline 控制台](https://tapline.sh/dashboard)
+- 每次调用取一页，不分页
+
+---
+
 ## Keenable Search
 
 ### 限速
@@ -379,6 +389,7 @@ python scripts/channels/github_search/github_search.py rate-limit
 | 阿里云百炼 | 按量计费 | 模型限流 | - |
 | 知乎开放平台 | 按账号套餐 | 接口限流 | - |
 | Parallel Search | 按调用计费 | 600 次/分钟 | - |
+| Tapline Search | 按调用消耗 credits | 以你的 Tapline 账号为准 | [Tapline 控制台](https://tapline.sh/dashboard) |
 | Keenable Search | 免 Key 可用 | 每 IP 每端点 1,000 次/小时且最多 10 次/秒；单次最多 50 条；Key 取消小时上限，默认仍为每组织 10 次/秒 | [官方限流](https://docs.keenable.ai/rate-limits) |
 | Ollama Web Search | 免费账号 | 未公布 | - |
 | 智谱网络搜索 | 按次计费 | 并发受限 | - |
