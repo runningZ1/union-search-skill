@@ -376,6 +376,7 @@ python scripts/channels/github_search/github_search.py rate-limit
 | 腾讯元宝搜索 | 按服务购买 | 接口限流 | - |
 | TinyFish | 免费额度 | 5 次/分钟 | 12 秒 |
 | AnySearch（`ANYSEARCH_API_KEY` 必填） | 以账号控制台为准 | 以账号控制台为准 | - |
+| SearchApi | 以账号控制台为准 | 以账号控制台为准 | - |
 | 阿里云百炼 | 按量计费 | 模型限流 | - |
 | 知乎开放平台 | 按账号套餐 | 接口限流 | - |
 | Parallel Search | 按调用计费 | 600 次/分钟 | - |

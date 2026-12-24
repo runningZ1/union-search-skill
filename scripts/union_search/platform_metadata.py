@@ -26,6 +26,7 @@ REQUIRED_ENV: Dict[str, Tuple[str, ...]] = {
     "kimi": ("MOONSHOT_API_KEY",),
     "exa": ("EXA_API_KEY",),
     "serper": ("SERPER_API_KEY",),
+    "searchapi": ("SEARCHAPI_API_KEY",),
     "xiaoyuzhoufm": ("METASO_API_KEY",),
     "anysearch": ("ANYSEARCH_API_KEY",),
     # Defuddle requires Node.js but no API key
@@ -54,6 +55,7 @@ NOTES: Dict[str, str] = {
     "anysearch": "Requires ANYSEARCH_API_KEY.",
     "quark_direct": "Anonymous web search; may return CAPTCHA. No automatic retries or source switching.",
     "keenable": "Keyless search: 1,000 requests/hour and max 10/second per shared egress IP; up to 50 results/request. KEENABLE_API_KEY removes the hourly cap; default keyed limit is 10/second per organization, subject to credits.",
+    "searchapi": "Google results through searchapi.io; separate from the SerpAPI channels (bing, yandex) and from Serper.",
     "bing": "SerpAPI access; accepts any nonempty SERPAPI_API_KEY* variable. Separate from Bing web channels.",
     "yandex": "SerpAPI access; accepts any nonempty SERPAPI_API_KEY* variable. Separate from yandex_direct.",
     "yandex_direct": "Anonymous web search; separate from the SerpAPI channel.",

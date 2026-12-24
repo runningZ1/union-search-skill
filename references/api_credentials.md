@@ -252,6 +252,26 @@ TINYFISH_API_KEY=your_tinyfish_api_key_here
 
 ---
 
+## SearchApi API Key
+
+**获取地址**: https://www.searchapi.io
+
+**步骤**:
+1. 注册 SearchApi 账号
+2. 在控制台复制 API Key
+
+**配置方式**:
+```bash
+# 添加到 .env 文件
+SEARCHAPI_API_KEY=your_searchapi_api_key_here
+```
+
+**注意事项**:
+- SearchApi 与 SerpAPI、Serper 是不同服务，Key 不通用
+- 请求头使用 `Authorization: Bearer`，接口为 `GET https://www.searchapi.io/api/v1/search`
+
+---
+
 ## AnySearch API Key（必填）
 
 **获取地址**: https://anysearch.com/console/api-keys

@@ -124,6 +124,7 @@ Agent 应先读取 [SKILL.md](../SKILL.md)、[变量模板](../.env.example)、[
 | 秘塔 / `metaso`、`xiaoyuzhoufm` | `METASO_API_KEY` | 查找秘塔开放平台的搜索服务凭据；两个渠道共用同一配置 |
 | Firecrawl / `firecrawl` | `FIRECRAWL_API_KEY` | 在目标工作区查找 API Key；自建服务同时核对模块要求的地址 |
 | Serper / `serper` | `SERPER_API_KEY` | 在开发者控制台获取搜索 API Key |
+| SearchApi / `searchapi` | `SEARCHAPI_API_KEY` | 在 [searchapi.io](https://www.searchapi.io) 控制台获取 API Key；与 SerpAPI、Serper 是不同服务，Key 不通用 |
 | SerpAPI / `bing`、`yandex` | `SERPAPI_API_KEY` | 到 SerpAPI 账号查找凭据；两个渠道使用同一家服务的 Key |
 | Jina / `jina` | `JINA_API_KEY` | 查找 Jina 搜索服务对应的 API 凭据 |
 | 百度千帆 / `baidu` | `BAIDU_API_KEY` | 在 AI Search 对应服务中查找凭据，避免混用其他产品密钥；旧变量为兼容选项 |
