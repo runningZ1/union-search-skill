@@ -478,6 +478,14 @@ PLATFORM_MODULES = {
         "requires_api_key": True,
         "group": "api_key"
     },
+    "searchapi": {
+        "module": "searchapi.searchapi_search",
+        "function": "search_searchapi",
+        "description": "SearchApi Google 搜索 API（需 API Key）",
+        "default_limit": None,
+        "requires_api_key": True,
+        "group": "api_key"
+    },
 
     "firecrawl": {
         "module": "firecrawl.firecrawl_search",
@@ -795,6 +803,8 @@ def search_platform(
             result["items"] = _search_exa(keyword, limit, **kwargs)
         elif platform == "serper":
             result["items"] = _search_serper(keyword, limit, **kwargs)
+        elif platform == "searchapi":
+            result["items"] = _search_searchapi(keyword, limit, **kwargs)
         elif platform == "firecrawl":
             result["items"] = _search_firecrawl(keyword, limit, **kwargs)
         elif platform == "deepseek":
@@ -1259,6 +1269,23 @@ def _search_serper(keyword: str, limit: Optional[int], **kwargs) -> List[Dict]:
     data = _run_platform_json_command(cmd, timeout=timeout, platform="serper", env=env or None)
     items = data.get("results", []) if isinstance(data, dict) else []
     return items[:limit] if isinstance(items, list) and limit is not None else (items if isinstance(items, list) else [])
+
+
+def _search_searchapi(keyword: str, limit: Optional[int], **kwargs) -> List[Dict]:
+    """SearchApi Google 搜索 API - 需要 SEARCHAPI_API_KEY"""
+    script_path = CHANNELS_DIR / "searchapi" / "searchapi_search.py"
+    cmd = [sys.executable, str(script_path), keyword, "--json"]
+    if limit is not None:
+        cmd.extend(["-m", str(limit)])
+    for name in ("page", "gl", "hl", "location", "time_period"):
+        if kwargs.get(name) is not None:
+            cmd.extend(["--" + name.replace("_", "-"), str(kwargs[name])])
+    env = {"SEARCHAPI_API_KEY": str(kwargs["api_key"])} if kwargs.get("api_key") else None
+    timeout = int(kwargs.get("timeout", 30))
+    cmd.extend(["--timeout", str(timeout)])
+    data = _run_platform_json_command(cmd, timeout=timeout + 10, platform="searchapi", env=env)
+    items = data["results"]
+    return items[:limit] if limit is not None else items
 
 
 def _search_firecrawl(keyword: str, limit: Optional[int], **kwargs) -> List[Dict]:
